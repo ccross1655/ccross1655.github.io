@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chris Cevallos | Technology Executive in Regulated Finance</title>
+<meta name="claude:search" content="Personal website for Chris Cevallos, a technology executive in regulated finance. One scrolling page with a headline, a board of results, case files from OptionMetrics, CFSB and Cross River, a career record, skills, GitHub repositories, certifications and a contact section. Portfolio, executive profile, personal brand site.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1614'/%3E%3Cpath d='M9 24a6 6 0 0 1-.6-11.97A8 8 0 0 1 24 11.5 6.3 6.3 0 0 1 23.5 24Z' fill='%2363cdb6'/%3E%3Ccircle cx='13' cy='17' r='1.3' fill='%230e1614'/%3E%3Ccircle cx='19' cy='17' r='1.3' fill='%230e1614'/%3E%3Cpath d='M13.2 20.1q2.8 2.4 5.6 0' fill='none' stroke='%230e1614' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="description" content="Chris Cevallos runs technology for regulated finance: cloud, security and AI at banks, funds and fintechs. Head of IT Operations at OptionMetrics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: an annual report crossed with an operations board. Wide grotesque headlines, serif reading text, mono for every figure and label. Left-aligned on a 1120px column. */
+:root{color-scheme:dark;--bg:#0e1614;--surface:#15201d;--ink:#e7ede9;--muted:#9baba4;--line:#2b3a35;--accent:#63cdb6;--signal:#e6a660;
+--display:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Source Serif 4",Georgia,"Times New Roman",serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1614;--surface:#15201d;--ink:#e7ede9;--muted:#9baba4;--line:#2b3a35;--accent:#63cdb6;--signal:#e6a660}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1614;--surface:#15201d;--ink:#e7ede9;--muted:#9baba4;--line:#2b3a35;--accent:#63cdb6;--signal:#e6a660}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+h2{font-stretch:118%;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.08;letter-spacing:-.01em;margin-bottom:12px}
+.lede{max-width:62ch;color:var(--muted);margin:0 0 36px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;flex-wrap:wrap}
+.name{font-family:var(--display);font-weight:800;font-stretch:118%;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:.01em}
+.top nav{display:flex;gap:22px;flex-wrap:wrap}
+.top nav a{font-family:var(--mono);font-size:13px;color:var(--muted);text-decoration:none}
+.top nav a:hover{color:var(--accent)}
+</style>
+<header class="top">
+  <div class="wrap">
+    <style>.name{display:inline-flex;align-items:center;gap:10px}.name svg{width:34px;height:34px;flex:none;animation:bob 3.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-3px)}}</style>
+    <a class="name" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24a6 6 0 0 1-.6-11.97A8 8 0 0 1 24 11.5 6.3 6.3 0 0 1 23.5 24Z" fill="var(--accent)"/><circle cx="13" cy="17" r="1.3" fill="var(--bg)"/><circle cx="19" cy="17" r="1.3" fill="var(--bg)"/><path d="M13.2 20.1q2.8 2.4 5.6 0" fill="none" stroke="var(--bg)" stroke-width="1.5" stroke-linecap="round"/><circle cx="10.6" cy="19.8" r="1.2" fill="var(--signal)" opacity=".75"/><circle cx="21.4" cy="19.8" r="1.2" fill="var(--signal)" opacity=".75"/><path d="M27 2.5v5M24.5 5h5" stroke="var(--signal)" stroke-width="1.6" stroke-linecap="round"/></svg>Chris Cevallos</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a><a href="#career">Career</a><a href="#skills">Skills</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{padding:64px 0 72px;border-top:0}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
+.hero h1{font-stretch:125%;font-weight:900;font-size:clamp(38px,6.2vw,76px);line-height:.98;letter-spacing:-.02em;margin:18px 0 24px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{max-width:56ch;margin:0 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font-family:var(--mono);font-size:14px;padding:12px 18px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;border-radius:2px;transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:4px}
+.board header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block;margin-right:8px;animation:beat 2.4s ease-in-out infinite}
+@keyframes beat{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
+.board dl{margin:0}
+.board .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.board .row:last-child{border-bottom:0}
+.board dt{font-size:15.5px;line-height:1.35}
+.board dd{margin:0;font-family:var(--mono);font-weight:500;font-size:19px;color:var(--signal);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.board .src{grid-column:1/-1;font-family:var(--mono);font-size:12px;color:var(--muted)}
+@media (max-width:860px){.hero .grid{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <div class="label">Technology executive · New York · Head of IT Operations, OptionMetrics</div>
+      <h1>Always up. <em>Exam ready.</em> Cheaper every year.</h1>
+      <p>I run technology for banks, funds and fintechs. For 20+ years I have carried the old core systems, the exam calendar and the board's questions about AI at the same time, at Third Point, Nomura, Cross River, CFSB and now OptionMetrics.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/chris-cevallos/">Message me on LinkedIn</a>
+        <a class="btn" href="#work">Read the case files</a>
+      </div>
+    </div>
+    <aside class="board" aria-label="Results on record">
+      <header><span class="label"><span class="dot"></span>Results on record</span><span class="label">6 entries</span></header>
+      <dl>
+        <div class="row"><dt>Annualized AWS savings</dt><dd>~$380K</dd><span class="src">OptionMetrics · 2026 · in two months</span></div>
+        <div class="row"><dt>Uptime across enterprise systems</dt><dd>99.9%</dd><span class="src">CFSB · 2023 to 2026</span></div>
+        <div class="row"><dt>Material findings in regulatory exams</dt><dd>0</dd><span class="src">CFSB · 2023 to 2026</span></div>
+        <div class="row"><dt>Microsoft Copilot adoption</dt><dd>90%</dd><span class="src">CFSB · company-wide rollout</span></div>
+        <div class="row"><dt>Infrastructure cost reduction</dt><dd>20–35%</dd><span class="src">Cross River · AWS roadmap</span></div>
+        <div class="row"><dt>Data processing time</dt><dd>weeks → 48h</dd><span class="src">Cross River · QSG Datahub</span></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<style>
+.case{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 40px;padding:32px 0;border-top:1px solid var(--line)}
+.case:first-of-type{border-top:2px solid var(--ink)}
+.case .where{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.5}
+.case .where strong{display:block;font-family:var(--display);font-weight:800;font-stretch:118%;font-size:19px;color:var(--ink);margin-bottom:4px}
+.case h3{font-weight:700;font-stretch:110%;font-size:24px;line-height:1.2;margin-bottom:10px}
+.case p{margin:0 0 14px;max-width:66ch}
+.case ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;max-width:70ch}
+.case li{padding-left:20px;position:relative;font-size:16.5px}
+.case li::before{content:"";position:absolute;left:0;top:.72em;width:10px;height:2px;background:var(--accent)}
+.fig{font-family:var(--mono);font-size:.92em;color:var(--signal);font-weight:500}
+@media (max-width:760px){.case{grid-template-columns:1fr}}
+</style>
+<section id="work">
+  <div class="wrap">
+    <div class="label">Work</div>
+    <h2>Case files</h2>
+    <p class="lede">The projects I would walk a board or an examiner through. Each one is a problem a regulated firm had, what I did about it and what changed.</p>
+
+    <article class="case">
+      <div class="where"><strong>OptionMetrics</strong>Financial data provider<br>2026 to present</div>
+      <div>
+        <h3>Governing a shared AWS estate and cutting what it costs</h3>
+        <p>I own AWS infrastructure, production operations, disaster recovery and identity, and lead a platform team of 7 engineers.</p>
+        <ul>
+          <li>Cut monthly AWS spend about <span class="fig">11%</span> in two months through EC2 right-sizing and decommissioning, roughly <span class="fig">$380K</span> a year.</li>
+          <li>Moving one consolidated AWS account to a governed multi-account structure through Terraform CI/CD pipelines, with consistent tagging and security isolation between environments.</li>
+          <li>Leading disaster recovery for critical data and production workloads, Active Directory remediation, and the move from Opsgenie to OneUptime for monitoring and incident response.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="where"><strong>OptionMetrics</strong>Platform team<br>2026</div>
+      <div>
+        <h3>An AI-assisted infrastructure-as-code workflow</h3>
+        <p>I built the workflow the platform team uses to write Terraform with AI assistance.</p>
+        <ul>
+          <li>Standardized Terraform modules for the platform team.</li>
+          <li>Naming and tagging standards kept as version-controlled context.</li>
+          <li>Automated policy checks on every change.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="where"><strong>CFSB</strong>Regulated bank<br>2023 to 2026</div>
+      <div>
+        <h3>Audit-ready technology operations under one owner</h3>
+        <p>I ran helpdesk, infrastructure, security, SRE and cloud operations as one 25-person organization.</p>
+        <ul>
+          <li>Held <span class="fig">99.9%</span> uptime across enterprise systems.</li>
+          <li>Supported regulatory audits and examinations with <span class="fig">zero</span> material findings.</li>
+          <li>Fixed critical vulnerabilities <span class="fig">90%</span> faster.</li>
+          <li>Moved the bank to a 1.5 line security model inside the Three Lines of Defense framework, which made accountability clear and strengthened risk oversight.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="where"><strong>CFSB</strong>Company-wide<br>2023 to 2026</div>
+      <div>
+        <h3>AI strategy that people used</h3>
+        <p>I led the bank's AI strategy and rolled Microsoft Copilot out to every user group.</p>
+        <ul>
+          <li>Reached <span class="fig">90%</span> adoption.</li>
+          <li>Since then I have been building AI agents in n8n for financial processing.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="case">
+      <div class="where"><strong>Cross River</strong>Fast-growing bank<br>2019 to 2023</div>
+      <div>
+        <h3>A cloud roadmap, a data lake and a lending platform</h3>
+        <p>I owned infrastructure and a <span class="fig">$24M</span> annual budget across data center, cloud and production systems.</p>
+        <ul>
+          <li>Built the AWS roadmap that cut infrastructure costs <span class="fig">20–35%</span> and moved <span class="fig">25%</span> of workloads to the cloud under a cloud-first policy.</li>
+          <li>Designed the QSG Datahub data lake on AWS. Data processing went from weeks to <span class="fig">48 hours</span> and opened the door to machine learning.</li>
+          <li>Hired cloud quant engineers and delivered a Quantitative Lending Platform on AWS for Capital Markets.</li>
+          <li>Scaled IT <span class="fig">433%</span> to support <span class="fig">900+</span> new hires in the U.S. and abroad, and implemented ServiceNow CMDB for SOC 2 Type I.</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.roles{border-top:2px solid var(--ink)}
+.role{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1.3fr);gap:6px 28px;padding:18px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.role time{font-family:var(--mono);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.role h3{font-size:18px;font-weight:700;font-stretch:110%;line-height:1.25}
+.role h3 span{display:block;font-family:var(--body);font-weight:400;font-size:16px;color:var(--muted)}
+.role p{margin:0;font-size:16px;color:var(--muted)}
+@media (max-width:860px){.role{grid-template-columns:1fr}}
+</style>
+<section id="career">
+  <div class="wrap">
+    <div class="label">Career</div>
+    <h2>Funds, an investment bank, two banks and a data provider</h2>
+    <p class="lede">Fifteen years on record below, all of it in financial services.</p>
+    <div class="roles">
+      <div class="role"><time>Jun 2026 to present</time><h3>Head of IT Operations<span>OptionMetrics</span></h3><p>AWS, production operations, disaster recovery and identity. Platform team of 7.</p></div>
+      <div class="role"><time>Jun 2023 to Feb 2026</time><h3>Director, Head of Technology Operations<span>CFSB</span></h3><p>Helpdesk, infrastructure, security, SRE and cloud operations. 25 people.</p></div>
+      <div class="role"><time>Aug 2019 to Jun 2023</time><h3>Head of Infrastructure<span>Cross River</span></h3><p>$24M annual budget across data center, cloud and production systems.</p></div>
+      <div class="role"><time>Dec 2017 to Aug 2019</time><h3>Senior Lead Infrastructure Engineer<span>Nomura (contract)</span></h3><p>Led a team of 12 supporting 30,000+ employees. Windows 10 migration, disaster recovery and data center migration.</p></div>
+      <div class="role"><time>Apr 2015 to Dec 2017</time><h3>Head of Systems<span>Third Point LLC</span></h3><p>IT infrastructure for a global macro hedge fund, including its primary New York City data center.</p></div>
+      <div class="role"><time>Jan 2011 to Apr 2015</time><h3>Senior Lead Infrastructure Engineer<span>Angelo, Gordon &amp; Co.</span></h3><p>Infrastructure management and VMware.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:2px solid var(--ink);border-left:1px solid var(--line)}
+.skills div{padding:22px 22px 26px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.skills h3{font-size:17px;font-weight:800;font-stretch:118%;margin-bottom:12px}
+.skills ul{margin:0;padding:0;list-style:none;font-size:16px;display:grid;gap:6px}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <div class="label">Skills</div>
+    <h2>What I am accountable for</h2>
+    <p class="lede">Grouped the way the job is organized, with the tools I have run in production.</p>
+    <div class="skills">
+      <div><h3>Cloud and platform</h3><ul><li>AWS strategy and cost control</li><li>Terraform and CI/CD pipelines</li><li>Multi-account governance</li><li>Data lakes on AWS</li><li>Data center and cloud migration</li></ul></div>
+      <div><h3>Operations and resilience</h3><ul><li>Production operations and SRE</li><li>Disaster recovery</li><li>Monitoring and incident response</li><li>Active Directory, Office 365, Exchange</li><li>VMware and Citrix</li></ul></div>
+      <div><h3>Security and compliance</h3><ul><li>Regulatory audits and examinations</li><li>Three Lines of Defense, 1.5 line model</li><li>Vulnerability remediation</li><li>SOC 2 and ServiceNow CMDB</li><li>Identity</li></ul></div>
+      <div><h3>AI</h3><ul><li>Company-wide AI strategy</li><li>Microsoft Copilot rollout</li><li>AI agents in n8n</li><li>AI-assisted infrastructure as code</li></ul></div>
+      <div><h3>Leadership</h3><ul><li>Teams of up to 25</li><li>Budgets of up to $24M a year</li><li>12 to 16 projects at once</li><li>Business cases for the CIO and CFO</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.gh{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.gh .card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:24px}
+.gh .handle{font-family:var(--mono);font-size:20px;font-weight:500;color:var(--ink);text-decoration:none;word-break:break-all}
+.gh blockquote{margin:14px 0 18px;padding-left:14px;border-left:3px solid var(--accent);font-style:italic}
+.gh .meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 20px}
+.repos{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
+.repos li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.repos a{font-family:var(--mono);font-size:15px;word-break:break-word}
+.repos .lang{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.repos p{grid-column:1/-1;margin:0;font-size:15.5px;color:var(--muted)}
+@media (max-width:860px){.gh{grid-template-columns:1fr;gap:28px}}
+</style>
+<section id="github">
+  <div class="wrap">
+    <div class="label">GitHub</div>
+    <h2>Still hands on</h2>
+    <p class="lede">I keep studying the tools my teams use. These are the reference repositories I work through, forked from AWS, HashiCorp and course authors.</p>
+    <div class="gh">
+      <div class="card">
+        <a class="handle" href="https://github.com/ccross1655">github.com/ccross1655</a>
+        <blockquote>This is my journey into cloud automation and raising my standards.</blockquote>
+        <p class="meta">8 public repositories · New York</p>
+        <a class="btn" href="https://github.com/ccross1655">Open my GitHub</a>
+      </div>
+      <ul class="repos">
+        <li><a href="https://github.com/ccross1655/terraform-aws-control_tower_account_factory">terraform-aws-control_tower_account_factory</a><span class="lang">HCL</span><p>AWS Control Tower Account Factory for Terraform. Fork of aws-ia.</p></li>
+        <li><a href="https://github.com/ccross1655/learn-terraform-enforce-policies">learn-terraform-enforce-policies</a><span class="lang">HCL</span><p>Policy enforcement for Terraform. Fork of hashicorp-education.</p></li>
+        <li><a href="https://github.com/ccross1655/intro-to-terraform">intro-to-terraform</a><span class="lang">HCL</span><p>Sample code for "A Comprehensive Guide to Terraform". Fork of gruntwork-io.</p></li>
+        <li><a href="https://github.com/ccross1655/terraform-eks-code">terraform-eks-code</a><span class="lang">HCL</span><p>EKS on Terraform. Fork of aws-samples.</p></li>
+        <li><a href="https://github.com/ccross1655/terraform-eks-workshop">terraform-eks-workshop</a><span class="lang">Workshop site</span><p>The workshop that goes with the EKS code. Fork of aws-samples.</p></li>
+        <li><a href="https://github.com/ccross1655/vault">vault</a><span class="lang">Go</span><p>Secrets management, encryption as a service and privileged access. Fork of hashicorp.</p></li>
+        <li><a href="https://github.com/ccross1655/aws-powershell">aws-powershell</a><span class="lang">PowerShell</span><p>AWS PowerShell scripts for VPC, ELB and Route 53. Fork of benpiper.</p></li>
+        <li><a href="https://github.com/ccross1655/course-mastering-aws-cloudformation">course-mastering-aws-cloudformation</a><span class="lang">JavaScript</span><p>Mastering AWS CloudFormation course material. Fork of ACloudGuru-Resources.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:48px}
+.two h3{font-size:19px;font-weight:800;font-stretch:118%;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:4px}
+.plain{margin:0;padding:0;list-style:none}
+.plain li{padding:12px 0;border-bottom:1px solid var(--line);font-size:16.5px}
+.plain small{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.principles{counter-reset:p}
+.principles li{counter-increment:p;padding-left:38px;position:relative}
+.principles li::before{content:counter(p);position:absolute;left:0;top:12px;font-family:var(--mono);font-size:14px;color:var(--signal)}
+.principles strong{font-family:var(--display);font-stretch:110%}
+</style>
+<section id="credentials">
+  <div class="wrap two">
+    <div>
+      <h3>Certifications and education</h3>
+      <ul class="plain">
+        <li>AWS Certified Solutions Architect, Associate<small>Amazon Web Services · 2021</small></li>
+        <li>AWS Partner: Accreditation<small>Amazon Web Services · 2021</small></li>
+        <li>AWS Certified Cloud Practitioner<small>Amazon Web Services · 2019</small></li>
+        <li>Terraform Associate<small>HashiCorp</small></li>
+        <li>Cisco Certified Network Associate (CCNA)<small>Cisco</small></li>
+        <li>Microsoft Certified Systems Engineer: Security<small>Microsoft</small></li>
+        <li>Computer Science, minor in Information Systems<small>Pace University · 110 credits toward a B.S.</small></li>
+        <li>Volunteer, Microsoft TEALS Program<small>Helping high schools build computer science programs</small></li>
+      </ul>
+    </div>
+    <div>
+      <h3>How I lead</h3>
+      <ul class="plain principles">
+        <li><strong>Lead with clarity.</strong> People can adapt to change. They cannot follow ambiguity. Give direction, purpose and expectations, then get out of the way.</li>
+        <li><strong>Empower others to lead.</strong> My best wins are the ones where the team went further than I could have alone.</li>
+        <li><strong>Share the messy middle.</strong> The lessons are in the experiments, the feedback and the imperfect progress. Being open about them builds trust.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{padding:88px 0 96px}
+.contact h2{font-stretch:125%;font-weight:900;font-size:clamp(32px,5vw,58px);line-height:1;max-width:18ch;margin-bottom:20px}
+.contact p{max-width:54ch;margin:0 0 28px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="label">Contact</div>
+    <h2>Working through cloud, resilience or AI in a regulated firm?</h2>
+    <p>Message me. I am happy to compare notes.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/chris-cevallos/">linkedin.com/in/chris-cevallos</a>
+      <a class="btn" href="https://github.com/ccross1655">github.com/ccross1655</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">
+  <div id="privacy" style="max-width:74ch;margin-bottom:18px;font-family:var(--body);font-size:14.5px;line-height:1.55">
+    <strong style="display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px">Privacy notice</strong>
+    This site does not use cookies, analytics or tracking, and it has no forms, so it collects no personal information from you. Fonts load from Google Fonts, which means Google receives your IP address when the page loads. The company that hosts this site may keep standard server logs. Links to LinkedIn and GitHub take you to sites with their own privacy policies. Last updated December 2026.
+  </div>
+  Chris Cevallos · Cloud, security and AI for regulated finance · New York · chriscevallos.com
+</div></footer>
+
+</body>
+</html>
