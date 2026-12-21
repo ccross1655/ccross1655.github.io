@@ -1,0 +1,53 @@
+# Refreshes contributions.json (the GitHub activity chart on chriscevallos.com) once a day.
+name: Refresh contribution chart
+
+on:
+  schedule:
+    - cron: "17 6 * * *"   # every day at 06:17 UTC
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the last year of contributions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -F login=ccross1655 -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    totalContributions
+                    weeks { contributionDays { date contributionCount contributionLevel } }
+                  }
+                }
+              }
+            }' > raw.json
+          jq -c --arg now "$(date -u +%Y-%m-%dT%H:%M:%SZ)" '
+            .data.user.contributionsCollection.contributionCalendar as $c
+            | {NONE:0, FIRST_QUARTILE:1, SECOND_QUARTILE:2, THIRD_QUARTILE:3, FOURTH_QUARTILE:4} as $lv
+            | {total: $c.totalContributions, updated: $now,
+               days: [$c.weeks[].contributionDays[] | [.date, .contributionCount, $lv[.contributionLevel]]]}
+          ' raw.json > new.json
+          test "$(jq '.days | length' new.json)" -gt 300   # refuse to publish an empty or broken file
+          rm raw.json
+
+      - name: Save it if anything changed
+        run: |
+          # Compare everything except the timestamp, so nothing is committed on quiet days.
+          if [ -f contributions.json ] && [ "$(jq -c 'del(.updated)' contributions.json)" = "$(jq -c 'del(.updated)' new.json)" ]; then
+            rm new.json; echo "No change."; exit 0
+          fi
+          mv new.json contributions.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add contributions.json
+          git commit -m "Refresh contribution chart"
+          git push

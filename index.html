@@ -96,6 +96,71 @@ h2{font-stretch:118%;font-weight:800;font-size:clamp(28px,4vw,40px);line-height:
 </section>
 
 <style>
+/* Contribution calendar: same layout as the one on a GitHub profile, in this site's colours */
+.contrib h2{font-size:clamp(22px,3vw,30px);font-stretch:110%;font-weight:700;margin-bottom:16px}
+.contrib .panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px 20px 14px}
+.contrib .scroll{overflow-x:auto;padding-bottom:4px}
+.cal{display:grid;grid-template-columns:34px repeat(53,minmax(11px,1fr));grid-template-rows:auto repeat(7,auto);gap:3px;min-width:720px}
+.cal .m,.cal .d{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1;white-space:nowrap}
+.cal .m{grid-row:1;padding-bottom:6px}
+.cal .d{grid-column:1;align-self:center}
+.cal i{display:block;aspect-ratio:1;border-radius:2px;background:color-mix(in srgb,var(--ink) 7%,transparent);outline:1px solid color-mix(in srgb,var(--ink) 5%,transparent);outline-offset:-1px}
+.cal i[data-l="1"]{background:color-mix(in srgb,var(--accent) 30%,var(--surface))}
+.cal i[data-l="2"]{background:color-mix(in srgb,var(--accent) 55%,var(--surface))}
+.cal i[data-l="3"]{background:color-mix(in srgb,var(--accent) 80%,var(--surface))}
+.cal i[data-l="4"]{background:var(--accent)}
+.contrib .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.contrib .foot a{color:var(--muted)}.contrib .foot a:hover{color:var(--accent)}
+.legend{display:flex;align-items:center;gap:4px}
+.legend i{width:11px;height:11px}
+</style>
+<section class="contrib" id="activity" hidden>
+  <div class="wrap">
+    <div class="label">GitHub activity</div>
+    <h2 id="contribTotal">Contributions in the last year</h2>
+    <div class="panel">
+      <div class="scroll" id="contribScroll"><div class="cal" id="contribCal" role="img" aria-label="GitHub contribution calendar for the last year"></div></div>
+      <div class="foot">
+        <a href="https://github.com/ccross1655">See it on GitHub</a>
+        <span class="legend cal" aria-hidden="true" style="display:flex;min-width:0">Less <i></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i> More</span>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(async () => {
+  // Data is refreshed daily by .github/workflows/contributions.yml. Reading the raw file means
+  // the newest numbers show without waiting for a site rebuild; the copy on this site is the fallback.
+  let data;
+  for (const url of ["https://raw.githubusercontent.com/ccross1655/ccross1655.github.io/main/contributions.json", "/contributions.json"]) {
+    try { const r = await fetch(url, {cache: "no-cache"}); if (r.ok) { data = await r.json(); break; } } catch (e) {}
+  }
+  if (!data || !data.days || !data.days.length) return;
+  const cal = document.getElementById("contribCal");
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const first = new Date(data.days[0][0] + "T00:00:00");
+  const offset = first.getDay();               // weeks start on Sunday, like GitHub
+  let html = "", lastMonth = -1;
+  [["Mon",2],["Wed",4],["Fri",6]].forEach(([t, r]) => { html += `<span class="d" style="grid-row:${r + 1}">${t}</span>`; });
+  data.days.forEach(([date, n, l], k) => {
+    const pos = k + offset, col = Math.floor(pos / 7) + 2, row = (pos % 7) + 2;
+    const dt = new Date(date + "T00:00:00");
+    if (row === 2 || k === 0) {
+      const m = dt.getMonth();
+      if (m !== lastMonth && (dt.getDate() <= 7 || k === 0)) { html += `<span class="m" style="grid-column:${col} / span 3">${MON[m]}</span>`; lastMonth = m; }
+    }
+    const when = dt.toLocaleDateString("en-US", {month: "long", day: "numeric"});
+    const tip = n ? `${n} contribution${n === 1 ? "" : "s"} on ${when}` : `No contributions on ${when}`;
+    html += `<i data-l="${l}" style="grid-column:${col};grid-row:${row}" title="${tip}"></i>`;
+  });
+  cal.innerHTML = html;
+  document.getElementById("contribTotal").textContent = `${data.total.toLocaleString("en-US")} contributions in the last year`;
+  document.getElementById("activity").hidden = false;
+  const s = document.getElementById("contribScroll"); s.scrollLeft = s.scrollWidth;   // phones: start at the latest weeks
+})();
+</script>
+
+<style>
 .case{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px 40px;padding:32px 0;border-top:1px solid var(--line)}
 .case:first-of-type{border-top:2px solid var(--ink)}
 .case .where{font-family:var(--mono);font-size:13px;color:var(--muted);line-height:1.5}
@@ -324,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-family:var(--mo
 <footer><div class="wrap">
   <div id="privacy" style="max-width:74ch;margin-bottom:18px;font-family:var(--body);font-size:14.5px;line-height:1.55">
     <strong style="display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-bottom:6px">Privacy notice</strong>
-    This site does not use cookies, analytics or tracking, and it has no forms, so it collects no personal information from you. Fonts load from Google Fonts, which means Google receives your IP address when the page loads. The company that hosts this site may keep standard server logs. Links to LinkedIn and GitHub take you to sites with their own privacy policies. Last updated December 2026.
+    This site does not use cookies, analytics or tracking, and it has no forms, so it collects no personal information from you. Fonts load from Google Fonts, and the GitHub activity chart loads from GitHub, which means Google and GitHub receive your IP address when the page loads. The company that hosts this site may keep standard server logs. Links to LinkedIn and GitHub take you to sites with their own privacy policies. Last updated December 2026.
   </div>
   Chris Cevallos · Cloud, security and AI for regulated finance · New York · chriscevallos.com
 </div></footer>
